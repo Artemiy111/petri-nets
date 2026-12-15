@@ -1,0 +1,128 @@
+{
+  "nodes": [
+    {
+      "id": "p1",
+      "type": "position",
+      "position": {
+        "x": 80,
+        "y": 200
+      },
+      "data": {
+        "tokens": 3,
+        "label": "Raw parts",
+        "labelPosition": "top",
+        "number": 0
+      }
+    },
+    {
+      "id": "t1",
+      "type": "transition",
+      "position": {
+        "x": 260,
+        "y": 200
+      },
+      "data": {
+        "firing": false,
+        "canFire": false,
+        "waiting": false,
+        "delay": 2,
+        "label": "Machine",
+        "labelPosition": "top",
+        "number": 0,
+        "tokensRemoved": false
+      }
+    },
+    {
+      "id": "p2",
+      "type": "position",
+      "position": {
+        "x": 460,
+        "y": 200
+      },
+      "data": {
+        "tokens": 0,
+        "label": "Machined",
+        "labelPosition": "top",
+        "number": 1
+      }
+    },
+    {
+      "id": "t2",
+      "type": "transition",
+      "position": {
+        "x": 640,
+        "y": 200
+      },
+      "data": {
+        "firing": false,
+        "canFire": false,
+        "waiting": false,
+        "delay": 1,
+        "label": "Pack",
+        "labelPosition": "top",
+        "number": 1,
+        "tokensRemoved": false
+      }
+    },
+    {
+      "id": "p3",
+      "type": "position",
+      "position": {
+        "x": 840,
+        "y": 200
+      },
+      "data": {
+        "tokens": 0,
+        "label": "Packed",
+        "labelPosition": "top",
+        "number": 2
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "p1",
+      "target": "t1",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e2",
+      "source": "t1",
+      "target": "p2",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e3",
+      "source": "p2",
+      "target": "t2",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e4",
+      "source": "t2",
+      "target": "p3",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    }
+  ]
+}
