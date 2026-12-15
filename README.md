@@ -28,6 +28,14 @@ bun run lint:fix   # apply safe oxlint fixes
 E2E tests need a browser once: `bunx playwright install chromium`. CI runs lint,
 format check, typecheck, unit tests, build, a smoke test and e2e tests.
 
+### Release a new version
+
+Open **Actions → Release → Run workflow**, select `main` and choose `patch`,
+`minor` or `major`. The workflow runs checks and e2e tests, bumps `version` in
+`package.json`, commits `chore(release): vX.Y.Z`, pushes the `vX.Y.Z` tag, builds
+and pushes `ghcr.io/artemiy111/timed-petri-nets:X.Y.Z` plus `:latest`, and creates
+a GitHub Release.
+
 ### Run with Docker
 
 ```sh
