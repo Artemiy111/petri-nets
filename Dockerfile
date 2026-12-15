@@ -27,8 +27,6 @@ ENV NODE_ENV=production \
 ARG SENTRY_RELEASE
 ENV SENTRY_RELEASE=${SENTRY_RELEASE}
 
-RUN chown bun:bun /app
-
 USER bun
 EXPOSE 3000
 CMD ["bun", ".output/server/index.mjs"]
