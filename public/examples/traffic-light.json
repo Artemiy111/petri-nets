@@ -1,0 +1,168 @@
+{
+  "nodes": [
+    {
+      "id": "p1",
+      "type": "position",
+      "position": {
+        "x": 400,
+        "y": 130
+      },
+      "data": {
+        "tokens": 1,
+        "label": "Red",
+        "labelPosition": "top",
+        "number": 0
+      }
+    },
+    {
+      "id": "t1",
+      "type": "transition",
+      "position": {
+        "x": 547,
+        "y": 215
+      },
+      "data": {
+        "firing": false,
+        "canFire": false,
+        "waiting": false,
+        "delay": 1,
+        "label": "Switch to green",
+        "labelPosition": "top",
+        "number": 0,
+        "tokensRemoved": false
+      }
+    },
+    {
+      "id": "p2",
+      "type": "position",
+      "position": {
+        "x": 547,
+        "y": 385
+      },
+      "data": {
+        "tokens": 0,
+        "label": "Green",
+        "labelPosition": "top",
+        "number": 1
+      }
+    },
+    {
+      "id": "t2",
+      "type": "transition",
+      "position": {
+        "x": 400,
+        "y": 470
+      },
+      "data": {
+        "firing": false,
+        "canFire": false,
+        "waiting": false,
+        "delay": 1,
+        "label": "Switch to yellow",
+        "labelPosition": "top",
+        "number": 1,
+        "tokensRemoved": false
+      }
+    },
+    {
+      "id": "p3",
+      "type": "position",
+      "position": {
+        "x": 253,
+        "y": 385
+      },
+      "data": {
+        "tokens": 0,
+        "label": "Yellow",
+        "labelPosition": "top",
+        "number": 2
+      }
+    },
+    {
+      "id": "t3",
+      "type": "transition",
+      "position": {
+        "x": 253,
+        "y": 215
+      },
+      "data": {
+        "firing": false,
+        "canFire": false,
+        "waiting": false,
+        "delay": 1,
+        "label": "Switch to red",
+        "labelPosition": "top",
+        "number": 2,
+        "tokensRemoved": false
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "p1",
+      "target": "t1",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e2",
+      "source": "t1",
+      "target": "p2",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e3",
+      "source": "p2",
+      "target": "t2",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e4",
+      "source": "t2",
+      "target": "p3",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e5",
+      "source": "p3",
+      "target": "t3",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e6",
+      "source": "t3",
+      "target": "p1",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    }
+  ]
+}

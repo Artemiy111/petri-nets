@@ -1,0 +1,1106 @@
+{
+  "nodes": [
+    {
+      "id": "p1",
+      "type": "position",
+      "position": {
+        "x": 520,
+        "y": 180
+      },
+      "data": {
+        "tokens": 1,
+        "label": "Philosopher 1 thinking",
+        "labelPosition": "top",
+        "number": 0
+      }
+    },
+    {
+      "id": "p2",
+      "type": "position",
+      "position": {
+        "x": 480,
+        "y": 275
+      },
+      "data": {
+        "tokens": 0,
+        "label": "Philosopher 1 holds left fork",
+        "labelPosition": "top",
+        "number": 1
+      }
+    },
+    {
+      "id": "p3",
+      "type": "position",
+      "position": {
+        "x": 590,
+        "y": 225
+      },
+      "data": {
+        "tokens": 0,
+        "label": "Philosopher 1 eating",
+        "labelPosition": "top",
+        "number": 2
+      }
+    },
+    {
+      "id": "t1",
+      "type": "transition",
+      "position": {
+        "x": 420,
+        "y": 225
+      },
+      "data": {
+        "firing": false,
+        "canFire": false,
+        "waiting": false,
+        "delay": 0,
+        "label": "Take left fork 1",
+        "labelPosition": "top",
+        "number": 0,
+        "tokensRemoved": false
+      }
+    },
+    {
+      "id": "t2",
+      "type": "transition",
+      "position": {
+        "x": 505,
+        "y": 320
+      },
+      "data": {
+        "firing": false,
+        "canFire": false,
+        "waiting": false,
+        "delay": 0,
+        "label": "Take right fork 1",
+        "labelPosition": "top",
+        "number": 1,
+        "tokensRemoved": false
+      }
+    },
+    {
+      "id": "t3",
+      "type": "transition",
+      "position": {
+        "x": 660,
+        "y": 275
+      },
+      "data": {
+        "firing": false,
+        "canFire": false,
+        "waiting": false,
+        "delay": 1,
+        "label": "Release forks 1",
+        "labelPosition": "top",
+        "number": 2,
+        "tokensRemoved": false
+      }
+    },
+    {
+      "id": "p4",
+      "type": "position",
+      "position": {
+        "x": 767,
+        "y": 360
+      },
+      "data": {
+        "tokens": 1,
+        "label": "Philosopher 2 thinking",
+        "labelPosition": "top",
+        "number": 3
+      }
+    },
+    {
+      "id": "p5",
+      "type": "position",
+      "position": {
+        "x": 727,
+        "y": 455
+      },
+      "data": {
+        "tokens": 0,
+        "label": "Philosopher 2 holds left fork",
+        "labelPosition": "top",
+        "number": 4
+      }
+    },
+    {
+      "id": "p6",
+      "type": "position",
+      "position": {
+        "x": 837,
+        "y": 405
+      },
+      "data": {
+        "tokens": 0,
+        "label": "Philosopher 2 eating",
+        "labelPosition": "top",
+        "number": 5
+      }
+    },
+    {
+      "id": "t4",
+      "type": "transition",
+      "position": {
+        "x": 667,
+        "y": 405
+      },
+      "data": {
+        "firing": false,
+        "canFire": false,
+        "waiting": false,
+        "delay": 0,
+        "label": "Take left fork 2",
+        "labelPosition": "top",
+        "number": 3,
+        "tokensRemoved": false
+      }
+    },
+    {
+      "id": "t5",
+      "type": "transition",
+      "position": {
+        "x": 752,
+        "y": 500
+      },
+      "data": {
+        "firing": false,
+        "canFire": false,
+        "waiting": false,
+        "delay": 0,
+        "label": "Take right fork 2",
+        "labelPosition": "top",
+        "number": 4,
+        "tokensRemoved": false
+      }
+    },
+    {
+      "id": "t6",
+      "type": "transition",
+      "position": {
+        "x": 907,
+        "y": 455
+      },
+      "data": {
+        "firing": false,
+        "canFire": false,
+        "waiting": false,
+        "delay": 1,
+        "label": "Release forks 2",
+        "labelPosition": "top",
+        "number": 5,
+        "tokensRemoved": false
+      }
+    },
+    {
+      "id": "p7",
+      "type": "position",
+      "position": {
+        "x": 673,
+        "y": 650
+      },
+      "data": {
+        "tokens": 1,
+        "label": "Philosopher 3 thinking",
+        "labelPosition": "top",
+        "number": 6
+      }
+    },
+    {
+      "id": "p8",
+      "type": "position",
+      "position": {
+        "x": 633,
+        "y": 745
+      },
+      "data": {
+        "tokens": 0,
+        "label": "Philosopher 3 holds left fork",
+        "labelPosition": "top",
+        "number": 7
+      }
+    },
+    {
+      "id": "p9",
+      "type": "position",
+      "position": {
+        "x": 743,
+        "y": 695
+      },
+      "data": {
+        "tokens": 0,
+        "label": "Philosopher 3 eating",
+        "labelPosition": "top",
+        "number": 8
+      }
+    },
+    {
+      "id": "t7",
+      "type": "transition",
+      "position": {
+        "x": 573,
+        "y": 695
+      },
+      "data": {
+        "firing": false,
+        "canFire": false,
+        "waiting": false,
+        "delay": 0,
+        "label": "Take left fork 3",
+        "labelPosition": "top",
+        "number": 6,
+        "tokensRemoved": false
+      }
+    },
+    {
+      "id": "t8",
+      "type": "transition",
+      "position": {
+        "x": 658,
+        "y": 790
+      },
+      "data": {
+        "firing": false,
+        "canFire": false,
+        "waiting": false,
+        "delay": 0,
+        "label": "Take right fork 3",
+        "labelPosition": "top",
+        "number": 7,
+        "tokensRemoved": false
+      }
+    },
+    {
+      "id": "t9",
+      "type": "transition",
+      "position": {
+        "x": 813,
+        "y": 745
+      },
+      "data": {
+        "firing": false,
+        "canFire": false,
+        "waiting": false,
+        "delay": 1,
+        "label": "Release forks 3",
+        "labelPosition": "top",
+        "number": 8,
+        "tokensRemoved": false
+      }
+    },
+    {
+      "id": "p10",
+      "type": "position",
+      "position": {
+        "x": 367,
+        "y": 650
+      },
+      "data": {
+        "tokens": 1,
+        "label": "Philosopher 4 thinking",
+        "labelPosition": "top",
+        "number": 9
+      }
+    },
+    {
+      "id": "p11",
+      "type": "position",
+      "position": {
+        "x": 327,
+        "y": 745
+      },
+      "data": {
+        "tokens": 0,
+        "label": "Philosopher 4 holds left fork",
+        "labelPosition": "top",
+        "number": 10
+      }
+    },
+    {
+      "id": "p12",
+      "type": "position",
+      "position": {
+        "x": 437,
+        "y": 695
+      },
+      "data": {
+        "tokens": 0,
+        "label": "Philosopher 4 eating",
+        "labelPosition": "top",
+        "number": 11
+      }
+    },
+    {
+      "id": "t10",
+      "type": "transition",
+      "position": {
+        "x": 267,
+        "y": 695
+      },
+      "data": {
+        "firing": false,
+        "canFire": false,
+        "waiting": false,
+        "delay": 0,
+        "label": "Take left fork 4",
+        "labelPosition": "top",
+        "number": 9,
+        "tokensRemoved": false
+      }
+    },
+    {
+      "id": "t11",
+      "type": "transition",
+      "position": {
+        "x": 352,
+        "y": 790
+      },
+      "data": {
+        "firing": false,
+        "canFire": false,
+        "waiting": false,
+        "delay": 0,
+        "label": "Take right fork 4",
+        "labelPosition": "top",
+        "number": 10,
+        "tokensRemoved": false
+      }
+    },
+    {
+      "id": "t12",
+      "type": "transition",
+      "position": {
+        "x": 507,
+        "y": 745
+      },
+      "data": {
+        "firing": false,
+        "canFire": false,
+        "waiting": false,
+        "delay": 1,
+        "label": "Release forks 4",
+        "labelPosition": "top",
+        "number": 11,
+        "tokensRemoved": false
+      }
+    },
+    {
+      "id": "p13",
+      "type": "position",
+      "position": {
+        "x": 273,
+        "y": 360
+      },
+      "data": {
+        "tokens": 1,
+        "label": "Philosopher 5 thinking",
+        "labelPosition": "top",
+        "number": 12
+      }
+    },
+    {
+      "id": "p14",
+      "type": "position",
+      "position": {
+        "x": 233,
+        "y": 455
+      },
+      "data": {
+        "tokens": 0,
+        "label": "Philosopher 5 holds left fork",
+        "labelPosition": "top",
+        "number": 13
+      }
+    },
+    {
+      "id": "p15",
+      "type": "position",
+      "position": {
+        "x": 343,
+        "y": 405
+      },
+      "data": {
+        "tokens": 0,
+        "label": "Philosopher 5 eating",
+        "labelPosition": "top",
+        "number": 14
+      }
+    },
+    {
+      "id": "t13",
+      "type": "transition",
+      "position": {
+        "x": 173,
+        "y": 405
+      },
+      "data": {
+        "firing": false,
+        "canFire": false,
+        "waiting": false,
+        "delay": 0,
+        "label": "Take left fork 5",
+        "labelPosition": "top",
+        "number": 12,
+        "tokensRemoved": false
+      }
+    },
+    {
+      "id": "t14",
+      "type": "transition",
+      "position": {
+        "x": 258,
+        "y": 500
+      },
+      "data": {
+        "firing": false,
+        "canFire": false,
+        "waiting": false,
+        "delay": 0,
+        "label": "Take right fork 5",
+        "labelPosition": "top",
+        "number": 13,
+        "tokensRemoved": false
+      }
+    },
+    {
+      "id": "t15",
+      "type": "transition",
+      "position": {
+        "x": 413,
+        "y": 455
+      },
+      "data": {
+        "firing": false,
+        "canFire": false,
+        "waiting": false,
+        "delay": 1,
+        "label": "Release forks 5",
+        "labelPosition": "top",
+        "number": 14,
+        "tokensRemoved": false
+      }
+    },
+    {
+      "id": "p16",
+      "type": "position",
+      "position": {
+        "x": 743,
+        "y": 133
+      },
+      "data": {
+        "tokens": 1,
+        "label": "Fork 1",
+        "labelPosition": "top",
+        "number": 15
+      }
+    },
+    {
+      "id": "p17",
+      "type": "position",
+      "position": {
+        "x": 881,
+        "y": 557
+      },
+      "data": {
+        "tokens": 1,
+        "label": "Fork 2",
+        "labelPosition": "top",
+        "number": 16
+      }
+    },
+    {
+      "id": "p18",
+      "type": "position",
+      "position": {
+        "x": 520,
+        "y": 820
+      },
+      "data": {
+        "tokens": 1,
+        "label": "Fork 3",
+        "labelPosition": "top",
+        "number": 17
+      }
+    },
+    {
+      "id": "p19",
+      "type": "position",
+      "position": {
+        "x": 159,
+        "y": 557
+      },
+      "data": {
+        "tokens": 1,
+        "label": "Fork 4",
+        "labelPosition": "top",
+        "number": 18
+      }
+    },
+    {
+      "id": "p20",
+      "type": "position",
+      "position": {
+        "x": 297,
+        "y": 133
+      },
+      "data": {
+        "tokens": 1,
+        "label": "Fork 5",
+        "labelPosition": "top",
+        "number": 19
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "p1",
+      "target": "t1",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e2",
+      "source": "p16",
+      "target": "t1",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e3",
+      "source": "t1",
+      "target": "p2",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e4",
+      "source": "p2",
+      "target": "t2",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e5",
+      "source": "p17",
+      "target": "t2",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e6",
+      "source": "t2",
+      "target": "p3",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e7",
+      "source": "p3",
+      "target": "t3",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e8",
+      "source": "t3",
+      "target": "p1",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e9",
+      "source": "t3",
+      "target": "p16",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e10",
+      "source": "t3",
+      "target": "p17",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e11",
+      "source": "p4",
+      "target": "t4",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e12",
+      "source": "p17",
+      "target": "t4",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e13",
+      "source": "t4",
+      "target": "p5",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e14",
+      "source": "p5",
+      "target": "t5",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e15",
+      "source": "p18",
+      "target": "t5",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e16",
+      "source": "t5",
+      "target": "p6",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e17",
+      "source": "p6",
+      "target": "t6",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e18",
+      "source": "t6",
+      "target": "p4",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e19",
+      "source": "t6",
+      "target": "p17",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e20",
+      "source": "t6",
+      "target": "p18",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e21",
+      "source": "p7",
+      "target": "t7",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e22",
+      "source": "p18",
+      "target": "t7",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e23",
+      "source": "t7",
+      "target": "p8",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e24",
+      "source": "p8",
+      "target": "t8",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e25",
+      "source": "p19",
+      "target": "t8",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e26",
+      "source": "t8",
+      "target": "p9",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e27",
+      "source": "p9",
+      "target": "t9",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e28",
+      "source": "t9",
+      "target": "p7",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e29",
+      "source": "t9",
+      "target": "p18",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e30",
+      "source": "t9",
+      "target": "p19",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e31",
+      "source": "p10",
+      "target": "t10",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e32",
+      "source": "p19",
+      "target": "t10",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e33",
+      "source": "t10",
+      "target": "p11",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e34",
+      "source": "p11",
+      "target": "t11",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e35",
+      "source": "p20",
+      "target": "t11",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e36",
+      "source": "t11",
+      "target": "p12",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e37",
+      "source": "p12",
+      "target": "t12",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e38",
+      "source": "t12",
+      "target": "p10",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e39",
+      "source": "t12",
+      "target": "p19",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e40",
+      "source": "t12",
+      "target": "p20",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e41",
+      "source": "p13",
+      "target": "t13",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e42",
+      "source": "p20",
+      "target": "t13",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e43",
+      "source": "t13",
+      "target": "p14",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e44",
+      "source": "p14",
+      "target": "t14",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e45",
+      "source": "p16",
+      "target": "t14",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e46",
+      "source": "t14",
+      "target": "p15",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e47",
+      "source": "p15",
+      "target": "t15",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e48",
+      "source": "t15",
+      "target": "p13",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e49",
+      "source": "t15",
+      "target": "p20",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e50",
+      "source": "t15",
+      "target": "p16",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    }
+  ]
+}

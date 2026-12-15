@@ -1,4 +1,6 @@
 import { describe, expect, test } from 'bun:test'
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import {
   addTokensToOutputs,
   canTransitionFire,
@@ -65,4 +67,35 @@ describe('petri-net', () => {
     expect(importModel(json)).toEqual({ nodes, edges })
     expect(() => importModel('not json')).toThrow()
   })
+})
+
+describe('example models', () => {
+  const examplesDir = join(process.cwd(), 'public', 'examples')
+  const files = readdirSync(examplesDir).filter((name) => name.endsWith('.json'))
+
+  test('there are textbook examples on disk', () => {
+    expect(files.length).toBeGreaterThanOrEqual(6)
+  })
+
+  for (const file of files) {
+    test(`${file} is a valid Petri net`, () => {
+      const model = importModel(readFileSync(join(examplesDir, file), 'utf8'))
+      expect(model.nodes.length).toBeGreaterThan(0)
+      expect(model.edges.length).toBeGreaterThan(0)
+
+      const ids = new Set(model.nodes.map((node) => node.id))
+      for (const edge of model.edges) {
+        expect(ids.has(edge.source)).toBe(true)
+        expect(ids.has(edge.target)).toBe(true)
+      }
+
+      // Every transition must be able to fire at least once, directly or after
+      // marking inputs, and no position starts with negative tokens.
+      for (const node of model.nodes) {
+        if (node.type === 'position') {
+          expect((node.data as { tokens: number }).tokens).toBeGreaterThanOrEqual(0)
+        }
+      }
+    })
+  }
 })

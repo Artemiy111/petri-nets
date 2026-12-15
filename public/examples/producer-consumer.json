@@ -1,0 +1,114 @@
+{
+  "nodes": [
+    {
+      "id": "p1",
+      "type": "position",
+      "position": {
+        "x": 120,
+        "y": 200
+      },
+      "data": {
+        "tokens": 2,
+        "label": "Empty slots",
+        "labelPosition": "top",
+        "number": 0
+      }
+    },
+    {
+      "id": "t1",
+      "type": "transition",
+      "position": {
+        "x": 340,
+        "y": 80
+      },
+      "data": {
+        "firing": false,
+        "canFire": false,
+        "waiting": false,
+        "delay": 1,
+        "label": "Produce",
+        "labelPosition": "top",
+        "number": 0,
+        "tokensRemoved": false
+      }
+    },
+    {
+      "id": "p2",
+      "type": "position",
+      "position": {
+        "x": 560,
+        "y": 200
+      },
+      "data": {
+        "tokens": 0,
+        "label": "Full slots",
+        "labelPosition": "top",
+        "number": 1
+      }
+    },
+    {
+      "id": "t2",
+      "type": "transition",
+      "position": {
+        "x": 340,
+        "y": 320
+      },
+      "data": {
+        "firing": false,
+        "canFire": false,
+        "waiting": false,
+        "delay": 1,
+        "label": "Consume",
+        "labelPosition": "top",
+        "number": 1,
+        "tokensRemoved": false
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "p1",
+      "target": "t1",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e2",
+      "source": "t1",
+      "target": "p2",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e3",
+      "source": "p2",
+      "target": "t2",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e4",
+      "source": "t2",
+      "target": "p1",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    }
+  ]
+}

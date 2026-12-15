@@ -30,7 +30,16 @@ import {
 import { Switch } from '@/components/ui/switch'
 import { Label } from '@/components/ui/label'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import { toast } from 'sonner'
+import { EXAMPLES } from '@/lib/examples'
+import { LOCALE_NAMES, LOCALES, useI18n, type Locale } from '@/lib/i18n'
 import PositionNode from './nodes/position-node'
 import TransitionNode from './nodes/transition-node'
 import PetriEdge from './edges/petri-edge'
@@ -83,6 +92,8 @@ export default function PetriNetSimulator() {
 
   // Используем наш хук для работы с сетью Петри
   const petriNet = usePetriNet()
+  const { t, locale, setLocale } = useI18n()
+  const [selectedExample, setSelectedExample] = useState('')
 
   // Settings state
   const [showLabels, setShowLabels] = useState(true)
@@ -177,14 +188,40 @@ export default function PetriNetSimulator() {
       document.body.removeChild(link)
       URL.revokeObjectURL(url)
 
-      toast.success('Model exported', {
-        description: 'Your Petri net model has been exported as JSON.',
+      toast.success(t('exportedTitle'), {
+        description: t('exportedDescription'),
       })
     } catch (error) {
       reportError(error, { action: 'export-model' })
-      toast.error('Export failed', {
-        description: 'There was an error exporting your model.',
+      toast.error(t('exportFailedTitle'), {
+        description: t('exportFailedDescription'),
       })
+    }
+  }
+
+  // Load a built-in textbook example from /examples
+  async function handleLoadExample(exampleId: string) {
+    const example = EXAMPLES.find((item) => item.id === exampleId)
+    if (!example) return
+
+    setSelectedExample(exampleId)
+    try {
+      const response = await fetch(`/examples/${example.id}.json`)
+      if (!response.ok) throw new Error(`Example request failed with ${response.status}`)
+      const content = await response.text()
+
+      if (!petriNet.importModel(content)) throw new Error('Invalid example model')
+
+      toast.success(t('exampleLoadedTitle'), {
+        description: t('exampleLoadedDescription', { name: t(example.titleKey) }),
+      })
+    } catch (error) {
+      reportError(error, { action: 'load-example', example: exampleId })
+      toast.error(t('exampleFailedTitle'), {
+        description: t('exampleFailedDescription'),
+      })
+    } finally {
+      setSelectedExample('')
     }
   }
 
@@ -205,18 +242,18 @@ export default function PetriNetSimulator() {
         const success = petriNet.importModel(content)
 
         if (success) {
-          toast.success('Model imported', {
-            description: 'Your Petri net model has been successfully imported.',
+          toast.success(t('importedTitle'), {
+            description: t('importedDescription'),
           })
         } else {
-          toast.error('Import failed', {
-            description: 'The selected file is not a valid Petri net model.',
+          toast.error(t('importFailedTitle'), {
+            description: t('importFailedDescription'),
           })
         }
       } catch (error) {
         reportError(error, { action: 'import-model' })
-        toast.error('Import failed', {
-          description: 'The selected file is not a valid Petri net model.',
+        toast.error(t('importFailedTitle'), {
+          description: t('importFailedDescription'),
         })
       }
     })
@@ -229,8 +266,8 @@ export default function PetriNetSimulator() {
   // Handle save initial state
   function handleSaveInitialState() {
     petriNet.saveInitialState()
-    toast.success('Initial state saved', {
-      description: 'You can now restore to this state at any time.',
+    toast.success(t('initialStateSavedTitle'), {
+      description: t('initialStateSavedDescription'),
     })
   }
 
@@ -238,18 +275,24 @@ export default function PetriNetSimulator() {
   function handleResetToInitialState() {
     if (!petriNet.resetToInitialState()) return
 
-    toast.success('Initial state restored', {
-      description: 'The model has been reset to the saved state.',
+    toast.success(t('initialStateRestoredTitle'), {
+      description: t('initialStateRestoredDescription'),
     })
   }
 
   // Handle reset canvas
   function handleResetCanvas() {
     petriNet.resetCanvas()
-    toast.success('Canvas reset', {
-      description: 'All elements have been removed.',
+    toast.success(t('canvasResetTitle'), {
+      description: t('canvasResetDescription'),
     })
   }
+
+  const exampleItems = EXAMPLES.map((example) => ({
+    value: example.id,
+    label: t(example.titleKey),
+  }))
+  const languageItems = LOCALES.map((code) => ({ value: code, label: LOCALE_NAMES[code] }))
 
   return (
     <div ref={rootRef} className="h-screen w-full">
@@ -283,6 +326,10 @@ export default function PetriNetSimulator() {
               <Background />
               <Controls />
               <Panel position="top-left" className="rounded-md bg-background p-2 shadow-md">
+                <div className="mb-2 flex items-center gap-2 px-1">
+                  <img src="/logo.svg" alt="" className="size-6" />
+                  <span className="text-sm font-medium">{t('appName')}</span>
+                </div>
                 <div className="flex flex-wrap gap-2">
                   <Button
                     variant="outline"
@@ -290,7 +337,7 @@ export default function PetriNetSimulator() {
                     onDragStart={(event) => onDragStart(event, 'position')}
                   >
                     <CircleIcon />
-                    Position
+                    {t('position')}
                   </Button>
                   <Button
                     variant="outline"
@@ -298,11 +345,11 @@ export default function PetriNetSimulator() {
                     onDragStart={(event) => onDragStart(event, 'transition')}
                   >
                     <SquareIcon />
-                    Transition
+                    {t('transition')}
                   </Button>
                   <Button variant="outline" onClick={handleResetCanvas}>
                     <RefreshCwIcon />
-                    Reset
+                    {t('reset')}
                   </Button>
                   <Button
                     variant="outline"
@@ -310,7 +357,7 @@ export default function PetriNetSimulator() {
                     disabled={petriNet.nodes.length === 0}
                   >
                     <SaveIcon />
-                    Save State
+                    {t('saveState')}
                   </Button>
                   <Button
                     variant="outline"
@@ -318,7 +365,7 @@ export default function PetriNetSimulator() {
                     disabled={!petriNet.isInitialStateSaved}
                   >
                     <RotateCcwIcon />
-                    Restore State
+                    {t('restoreState')}
                   </Button>
                   <Button
                     variant="outline"
@@ -326,12 +373,30 @@ export default function PetriNetSimulator() {
                     disabled={petriNet.nodes.length === 0}
                   >
                     <DownloadIcon />
-                    Export
+                    {t('export')}
                   </Button>
                   <Button variant="outline" onClick={handleImport}>
                     <UploadIcon />
-                    Import
+                    {t('import')}
                   </Button>
+                  <Select
+                    items={exampleItems}
+                    value={selectedExample}
+                    onValueChange={(value) => {
+                      if (value) void handleLoadExample(String(value))
+                    }}
+                  >
+                    <SelectTrigger aria-label={t('examples')} className="w-56">
+                      <SelectValue placeholder={t('examples')} />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {exampleItems.map((item) => (
+                        <SelectItem key={item.value} value={item.value}>
+                          {item.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                   <input
                     type="file"
                     ref={fileInputRef}
@@ -349,13 +414,13 @@ export default function PetriNetSimulator() {
               >
                 <div className="flex items-center gap-2">
                   <ClockIcon className="size-4" />
-                  <span className="font-mono text-lg">Time: {petriNet.time} u.t.</span>
+                  <span className="font-mono text-lg">{t('time', { time: petriNet.time })}</span>
                   <div className="flex gap-1">
                     <Button variant="outline" size="sm" onClick={petriNet.incrementTime}>
                       +1
                     </Button>
                     <Button variant="outline" size="sm" onClick={petriNet.resetTimer}>
-                      Reset
+                      {t('reset')}
                     </Button>
                   </div>
                 </div>
@@ -364,14 +429,16 @@ export default function PetriNetSimulator() {
               {/* Settings Panel */}
               <Panel position="top-right" className="mt-2 mr-2">
                 <Popover>
-                  <PopoverTrigger render={<Button variant="outline" size="icon" />}>
+                  <PopoverTrigger
+                    render={<Button variant="outline" size="icon" aria-label={t('settings')} />}
+                  >
                     <SettingsIcon />
                   </PopoverTrigger>
-                  <PopoverContent className="w-60">
+                  <PopoverContent className="w-64">
                     <div className="flex flex-col gap-4">
-                      <h3 className="font-medium">Display Settings</h3>
+                      <h3 className="font-medium">{t('displaySettings')}</h3>
                       <div className="flex items-center justify-between">
-                        <Label htmlFor="show-labels">Show Labels</Label>
+                        <Label htmlFor="show-labels">{t('showLabels')}</Label>
                         <Switch
                           id="show-labels"
                           checked={showLabels}
@@ -379,12 +446,37 @@ export default function PetriNetSimulator() {
                         />
                       </div>
                       <div className="flex items-center justify-between">
-                        <Label htmlFor="show-numbers">Show Numbers</Label>
+                        <Label htmlFor="show-numbers">{t('showNumbers')}</Label>
                         <Switch
                           id="show-numbers"
                           checked={showNumbers}
                           onCheckedChange={setShowNumbers}
                         />
+                      </div>
+                      <div className="flex flex-col gap-2">
+                        <Label htmlFor="language">{t('language')}</Label>
+                        <Select
+                          items={languageItems}
+                          value={locale}
+                          onValueChange={(value) => {
+                            if (value) setLocale(String(value) as Locale)
+                          }}
+                        >
+                          <SelectTrigger
+                            id="language"
+                            aria-label={t('language')}
+                            className="w-full"
+                          >
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {languageItems.map((item) => (
+                              <SelectItem key={item.value} value={item.value}>
+                                {item.label}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
                       </div>
                     </div>
                   </PopoverContent>

@@ -42,6 +42,7 @@ function TransitionNode({ data, id, selected }: NodeProps<PetriNodeTransition>) 
   return (
     <div className="relative">
       <div
+        data-testid="transition"
         className={`relative flex size-16 items-center justify-center border-2 transition-colors ${
           selected ? 'border-blue-500' : 'border-gray-400'
         } ${getBackgroundColor()} ${canFire && !isWaiting ? 'cursor-pointer' : 'cursor-not-allowed'}`}

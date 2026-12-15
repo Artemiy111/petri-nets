@@ -13,6 +13,14 @@ async function fireTransition(page: Page) {
   await page.locator('.react-flow__node[data-id="t1"]').click()
 }
 
+// Example layouts can put a transition under the floating toolbar. Dispatch the
+// click on the transition shape so the test does not depend on canvas panning.
+async function fireNode(page: Page, id: string) {
+  await page
+    .locator(`.react-flow__node[data-id="${id}"] [data-testid="transition"]`)
+    .dispatchEvent('click')
+}
+
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
   await page.locator('[data-hydrated="true"]').waitFor()
@@ -197,4 +205,130 @@ test('resets the timer', async ({ page }) => {
 
   await page.getByRole('button', { name: 'Reset', exact: true }).last().click()
   await expect(page.getByText('Time: 0 u.t.')).toBeVisible()
+})
+
+test('switches language to Russian and Spanish and remembers the choice', async ({ page }) => {
+  await page.getByRole('button', { name: 'Settings' }).click()
+  await page.locator('#language').click()
+  await page.getByRole('option', { name: 'Русский' }).click()
+
+  await expect(page.getByRole('button', { name: 'Экспорт' })).toBeVisible()
+  await expect(page.getByText('Время: 0 у.е.')).toBeVisible()
+  await expect(page.getByText('Временны́е сети Петри')).toBeVisible()
+
+  await page.reload()
+  await page.locator('[data-hydrated="true"]').waitFor()
+  await expect(page.getByRole('button', { name: 'Экспорт' })).toBeVisible()
+
+  await page.getByRole('button', { name: 'Настройки' }).click()
+  await page.locator('#language').click()
+  await page.getByRole('option', { name: 'Español' }).click()
+
+  await expect(page.getByRole('button', { name: 'Exportar' })).toBeVisible()
+  await expect(page.getByText('Tiempo: 0 u.t.')).toBeVisible()
+})
+
+test('loads the producer-consumer example and advances it', async ({ page }) => {
+  await page.getByRole('combobox', { name: 'Examples' }).click()
+  await page.getByRole('option', { name: 'Producer–Consumer' }).click()
+  await expect(page.getByText('Example loaded')).toBeVisible()
+
+  await expect(page.locator('.react-flow__node')).toHaveCount(4)
+  await expect(page.locator('.react-flow__node[data-id="p1"] [data-testid="tokens"]')).toHaveText(
+    '2',
+  )
+
+  await fireNode(page, 't1')
+  await expect(page.locator('.react-flow__node[data-id="p1"] [data-testid="tokens"]')).toHaveText(
+    '1',
+  )
+  await expect(page.locator('.react-flow__node[data-id="p2"] [data-testid="tokens"]')).toHaveCount(
+    0,
+  )
+
+  await page.getByRole('button', { name: '+1', exact: true }).click()
+  await expect(page.locator('.react-flow__node[data-id="p2"] [data-testid="tokens"]')).toHaveText(
+    '1',
+  )
+})
+
+test('mutual exclusion example keeps the mutex exclusive', async ({ page }) => {
+  await page.getByRole('combobox', { name: 'Examples' }).click()
+  await page.getByRole('option', { name: 'Mutual Exclusion' }).click()
+  await expect(page.getByText('Example loaded')).toBeVisible()
+
+  // Process A enters the critical section and takes the mutex token.
+  await fireNode(page, 't1')
+  await expect(page.locator('.react-flow__node[data-id="p5"] [data-testid="tokens"]')).toHaveCount(
+    0,
+  )
+  await expect(page.locator('.react-flow__node[data-id="p2"] [data-testid="tokens"]')).toHaveText(
+    '1',
+  )
+
+  // Process B cannot enter while A holds the mutex.
+  await fireNode(page, 't3')
+  await expect(page.locator('.react-flow__node[data-id="p4"] [data-testid="tokens"]')).toHaveCount(
+    0,
+  )
+
+  // A exits and releases the mutex, then B can enter.
+  await fireNode(page, 't2')
+  await expect(page.locator('.react-flow__node[data-id="p5"] [data-testid="tokens"]')).toHaveText(
+    '1',
+  )
+  await fireNode(page, 't3')
+  await expect(page.locator('.react-flow__node[data-id="p4"] [data-testid="tokens"]')).toHaveText(
+    '1',
+  )
+})
+
+test('traffic light example cycles through timed transitions', async ({ page }) => {
+  await page.getByRole('combobox', { name: 'Examples' }).click()
+  await page.getByRole('option', { name: 'Traffic Light (timed)' }).click()
+  await expect(page.getByText('Example loaded')).toBeVisible()
+
+  await fireNode(page, 't1')
+  await page.getByRole('button', { name: '+1', exact: true }).click()
+  await expect(page.locator('.react-flow__node[data-id="p2"] [data-testid="tokens"]')).toHaveText(
+    '1',
+  )
+
+  await fireNode(page, 't2')
+  await page.getByRole('button', { name: '+1', exact: true }).click()
+  await expect(page.locator('.react-flow__node[data-id="p3"] [data-testid="tokens"]')).toHaveText(
+    '1',
+  )
+})
+
+test('dining philosophers example takes and releases forks', async ({ page }) => {
+  await page.getByRole('combobox', { name: 'Examples' }).click()
+  await page.getByRole('option', { name: 'Dining Philosophers' }).click()
+  await expect(page.getByText('Example loaded')).toBeVisible()
+
+  await expect(page.locator('.react-flow__node')).toHaveCount(35)
+
+  await fireNode(page, 't1')
+  await expect(page.locator('.react-flow__node[data-id="p2"] [data-testid="tokens"]')).toHaveText(
+    '1',
+  )
+
+  await fireNode(page, 't2')
+  await expect(page.locator('.react-flow__node[data-id="p3"] [data-testid="tokens"]')).toHaveText(
+    '1',
+  )
+
+  await fireNode(page, 't3')
+  await page.getByRole('button', { name: '+1', exact: true }).click()
+  await expect(page.locator('.react-flow__node[data-id="p1"] [data-testid="tokens"]')).toHaveText(
+    '1',
+  )
+})
+
+test('imports a textbook example file from disk', async ({ page }) => {
+  await page
+    .locator('input[type="file"]')
+    .setInputFiles(fileURLToPath(new URL('../public/examples/assembly-line.json', import.meta.url)))
+  await expect(page.getByText('Model imported')).toBeVisible()
+  await expect(page.locator('.react-flow__node')).toHaveCount(5)
 })

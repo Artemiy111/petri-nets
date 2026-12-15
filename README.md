@@ -11,6 +11,11 @@ bun run dev
 
 Go to http://localhost:3000
 
+The UI is available in English, Russian and Spanish (settings menu). The
+**Examples** menu loads built-in textbook nets from `public/examples/`:
+producer–consumer, dining philosophers, mutual exclusion, timed traffic light,
+assembly line and vending machine.
+
 ### Checks
 
 ```sh

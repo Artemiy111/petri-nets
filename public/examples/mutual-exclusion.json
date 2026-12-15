@@ -1,0 +1,280 @@
+{
+  "nodes": [
+    {
+      "id": "p1",
+      "type": "position",
+      "position": {
+        "x": 80,
+        "y": 80
+      },
+      "data": {
+        "tokens": 1,
+        "label": "Idle A",
+        "labelPosition": "top",
+        "number": 0
+      }
+    },
+    {
+      "id": "t1",
+      "type": "transition",
+      "position": {
+        "x": 260,
+        "y": 80
+      },
+      "data": {
+        "firing": false,
+        "canFire": false,
+        "waiting": false,
+        "delay": 0,
+        "label": "Enter A",
+        "labelPosition": "top",
+        "number": 0,
+        "tokensRemoved": false
+      }
+    },
+    {
+      "id": "p2",
+      "type": "position",
+      "position": {
+        "x": 440,
+        "y": 80
+      },
+      "data": {
+        "tokens": 0,
+        "label": "Critical A",
+        "labelPosition": "top",
+        "number": 1
+      }
+    },
+    {
+      "id": "t2",
+      "type": "transition",
+      "position": {
+        "x": 620,
+        "y": 80
+      },
+      "data": {
+        "firing": false,
+        "canFire": false,
+        "waiting": false,
+        "delay": 0,
+        "label": "Exit A",
+        "labelPosition": "top",
+        "number": 1,
+        "tokensRemoved": false
+      }
+    },
+    {
+      "id": "p3",
+      "type": "position",
+      "position": {
+        "x": 80,
+        "y": 380
+      },
+      "data": {
+        "tokens": 1,
+        "label": "Idle B",
+        "labelPosition": "top",
+        "number": 2
+      }
+    },
+    {
+      "id": "t3",
+      "type": "transition",
+      "position": {
+        "x": 260,
+        "y": 380
+      },
+      "data": {
+        "firing": false,
+        "canFire": false,
+        "waiting": false,
+        "delay": 0,
+        "label": "Enter B",
+        "labelPosition": "top",
+        "number": 2,
+        "tokensRemoved": false
+      }
+    },
+    {
+      "id": "p4",
+      "type": "position",
+      "position": {
+        "x": 440,
+        "y": 380
+      },
+      "data": {
+        "tokens": 0,
+        "label": "Critical B",
+        "labelPosition": "top",
+        "number": 3
+      }
+    },
+    {
+      "id": "t4",
+      "type": "transition",
+      "position": {
+        "x": 620,
+        "y": 380
+      },
+      "data": {
+        "firing": false,
+        "canFire": false,
+        "waiting": false,
+        "delay": 0,
+        "label": "Exit B",
+        "labelPosition": "top",
+        "number": 3,
+        "tokensRemoved": false
+      }
+    },
+    {
+      "id": "p5",
+      "type": "position",
+      "position": {
+        "x": 350,
+        "y": 230
+      },
+      "data": {
+        "tokens": 1,
+        "label": "Mutex",
+        "labelPosition": "top",
+        "number": 4
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "p1",
+      "target": "t1",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e2",
+      "source": "p5",
+      "target": "t1",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e3",
+      "source": "t1",
+      "target": "p2",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e4",
+      "source": "p2",
+      "target": "t2",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e5",
+      "source": "t2",
+      "target": "p1",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e6",
+      "source": "t2",
+      "target": "p5",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e7",
+      "source": "p3",
+      "target": "t3",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e8",
+      "source": "p5",
+      "target": "t3",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e9",
+      "source": "t3",
+      "target": "p4",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e10",
+      "source": "p4",
+      "target": "t4",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e11",
+      "source": "t4",
+      "target": "p3",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    },
+    {
+      "id": "e12",
+      "source": "t4",
+      "target": "p5",
+      "type": "petri",
+      "data": {
+        "weight": 1,
+        "label": "",
+        "labelPosition": "top"
+      }
+    }
+  ]
+}
