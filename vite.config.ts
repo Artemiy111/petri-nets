@@ -11,5 +11,5 @@ export default defineConfig({
   resolve: {
     tsconfigPaths: true,
   },
-  plugins: [tanstackStart(), nitro({ preset: 'bun' }), viteReact(), tailwindcss()],
+  plugins: [tanstackStart(), nitro(), viteReact(), tailwindcss()],
 })
