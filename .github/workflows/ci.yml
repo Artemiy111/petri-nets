@@ -49,6 +49,11 @@ jobs:
       - name: Build
         run: bun run build
 
+      - name: Check browser source maps
+        run: |
+          maps=$(find .output/public -name '*.js.map' | wc -l)
+          test "$maps" -gt 0
+
       - name: Smoke test
         run: |
           PORT=3100 HOST=127.0.0.1 bun .output/server/index.mjs &

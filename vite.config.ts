@@ -11,5 +11,8 @@ export default defineConfig({
   resolve: {
     tsconfigPaths: true,
   },
+  build: {
+    sourcemap: true,
+  },
   plugins: [tanstackStart(), nitro(), viteReact(), tailwindcss()],
 })
