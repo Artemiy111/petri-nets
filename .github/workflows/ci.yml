@@ -146,7 +146,7 @@ jobs:
           build-args: |
             SENTRY_RELEASE=${{ github.sha }}
 
-      - name: Build and push image by digest
+      - name: Build and push platform image
         id: build
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: docker/build-push-action@v7
@@ -154,9 +154,10 @@ jobs:
           context: .
           target: prebuilt
           platforms: ${{ matrix.platform }}
+          push: true
+          tags: ghcr.io/artemiy111/timed-petri-nets:latest-${{ matrix.scope }}
           build-args: |
             SENTRY_RELEASE=${{ github.sha }}
-          outputs: type=image,name=ghcr.io/artemiy111/timed-petri-nets,push-by-digest=true,name-canonical=true,push=true
 
       - name: Export digest
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
