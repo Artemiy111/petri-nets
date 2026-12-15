@@ -16,22 +16,27 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN bun run build
 
-# Production image
-FROM oven/bun:1.4.5-alpine AS runner
+# Shared runtime configuration
+FROM base AS runtime-base
 WORKDIR /app
 
 ENV NODE_ENV=production \
     PORT=3000 \
     HOST=0.0.0.0
 
-RUN chown bun:bun /app
-
-COPY --from=builder --chown=bun:bun /app/.output ./.output
-
 ARG SENTRY_RELEASE
 ENV SENTRY_RELEASE=${SENTRY_RELEASE}
 
+RUN chown bun:bun /app
+
 USER bun
 EXPOSE 3000
-
 CMD ["bun", ".output/server/index.mjs"]
+
+# Runtime image from a prebuilt `.output` (used by CI with target=prebuilt)
+FROM runtime-base AS prebuilt
+COPY --chown=bun:bun .output ./.output
+
+# Production image built from source (default target)
+FROM runtime-base AS runner
+COPY --from=builder --chown=bun:bun /app/.output ./.output

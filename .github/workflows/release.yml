@@ -23,7 +23,7 @@ permissions:
 
 jobs:
   prepare:
-    name: Prepare release
+    name: Checks and version bump
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -44,8 +44,13 @@ jobs:
       - name: Check
         run: bun run check
 
-      - name: Install Playwright browser
-        run: bunx playwright install --with-deps chromium
+      - name: Select browser
+        run: |
+          if [ -x /opt/google/chrome/google-chrome ] || command -v google-chrome >/dev/null 2>&1; then
+            echo "PLAYWRIGHT_CHANNEL=chrome" >> "$GITHUB_ENV"
+          else
+            bunx playwright install --with-deps chromium
+          fi
 
       - name: E2E tests
         run: bun run e2e
@@ -54,42 +59,45 @@ jobs:
         id: version
         run: |
           set -euo pipefail
-          NEW_VERSION=$(bun -e '
-            const fs = require("fs");
-            const bump = process.argv[1];
-            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
-            const match = pkg.version.match(/^(\d+)\.(\d+)\.(\d+)/);
-            if (!match) { console.error(`Invalid version: ${pkg.version}`); process.exit(1); }
-            let major = Number(match[1]);
-            let minor = Number(match[2]);
-            let patch = Number(match[3]);
-            if (bump === "major") { major += 1; minor = 0; patch = 0; }
-            else if (bump === "minor") { minor += 1; patch = 0; }
-            else if (bump === "patch") { patch += 1; }
-            else { console.error(`Unknown bump: ${bump}`); process.exit(1); }
-            const next = `${major}.${minor}.${patch}`;
-            pkg.version = next;
-            fs.writeFileSync("package.json", `${JSON.stringify(pkg, null, 2)}\n`);
-            console.log(next);
-          ' "${{ inputs.bump }}")
-
-          echo "version=$NEW_VERSION" >> "$GITHUB_OUTPUT"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package.json
-          if git diff --cached --quiet; then
-            echo "Version is already $NEW_VERSION"
-          else
-            git commit -m "chore(release): v$NEW_VERSION"
-            git tag -a "v$NEW_VERSION" -m "v$NEW_VERSION"
-            git push origin HEAD:main
-            git push origin "v$NEW_VERSION"
-          fi
+          bunx bumpp --release "${{ inputs.bump }}" --yes --no-verify \
+            --commit "chore(release): v{version}" \
+            --tag "v{version}"
+          VERSION=$(bun -e 'console.log(JSON.parse(require("fs").readFileSync("package.json", "utf8")).version)')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build app
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.prepare.outputs.sha }}
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build
+        run: bun run build
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-output
+          path: .output/
+          include-hidden-files: true
+          retention-days: 1
 
   image:
     name: Image (${{ matrix.platform }})
-    needs: prepare
+    needs: [prepare, build]
     strategy:
       fail-fast: false
       matrix:
@@ -106,7 +114,10 @@ jobs:
         with:
           ref: ${{ needs.prepare.outputs.sha }}
 
-      - uses: docker/setup-buildx-action@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-output
+          path: .output
 
       - name: Log in to GHCR
         uses: docker/login-action@v4
@@ -120,12 +131,11 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: .
+          target: prebuilt
           platforms: ${{ matrix.platform }}
           build-args: |
             SENTRY_RELEASE=${{ needs.prepare.outputs.sha }}
           outputs: type=image,name=ghcr.io/artemiy111/timed-petri-nets,push-by-digest=true,name-canonical=true,push=true
-          cache-from: type=gha,scope=release-${{ matrix.scope }}
-          cache-to: type=gha,mode=max,scope=release-${{ matrix.scope }}
 
       - name: Export digest
         run: |
@@ -151,8 +161,6 @@ jobs:
           path: digests
           pattern: digest-*
           merge-multiple: true
-
-      - uses: docker/setup-buildx-action@v4
 
       - name: Log in to GHCR
         uses: docker/login-action@v4
