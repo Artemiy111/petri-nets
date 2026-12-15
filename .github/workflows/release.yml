@@ -54,37 +54,13 @@ jobs:
         id: version
         run: |
           set -euo pipefail
-          NEW_VERSION=$(bun -e '
-            const fs = require("fs");
-            const bump = process.argv[1];
-            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
-            const match = pkg.version.match(/^(\d+)\.(\d+)\.(\d+)/);
-            if (!match) { console.error(`Invalid version: ${pkg.version}`); process.exit(1); }
-            let major = Number(match[1]);
-            let minor = Number(match[2]);
-            let patch = Number(match[3]);
-            if (bump === "major") { major += 1; minor = 0; patch = 0; }
-            else if (bump === "minor") { minor += 1; patch = 0; }
-            else if (bump === "patch") { patch += 1; }
-            else { console.error(`Unknown bump: ${bump}`); process.exit(1); }
-            const next = `${major}.${minor}.${patch}`;
-            pkg.version = next;
-            fs.writeFileSync("package.json", `${JSON.stringify(pkg, null, 2)}\n`);
-            console.log(next);
-          ' "${{ inputs.bump }}")
-
-          echo "version=$NEW_VERSION" >> "$GITHUB_OUTPUT"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package.json
-          if git diff --cached --quiet; then
-            echo "Version is already $NEW_VERSION"
-          else
-            git commit -m "chore(release): v$NEW_VERSION"
-            git tag -a "v$NEW_VERSION" -m "v$NEW_VERSION"
-            git push origin HEAD:main
-            git push origin "v$NEW_VERSION"
-          fi
+          bunx bumpp --release "${{ inputs.bump }}" --yes --no-verify \
+            --commit "chore(release): v{version}" \
+            --tag "v{version}"
+          VERSION=$(bun -e 'console.log(JSON.parse(require("fs").readFileSync("package.json", "utf8")).version)')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   image:
