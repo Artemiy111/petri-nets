@@ -118,26 +118,21 @@ jobs:
       - name: Build app
         run: bun run build
 
+      - uses: docker/setup-buildx-action@v4
+
       - name: Log in to GHCR
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
 
       - name: Build and push image
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
-          docker buildx build \
-            --platform linux/amd64,linux/arm64 \
-            --target prebuilt \
-            --build-arg SENTRY_RELEASE=${{ github.sha }} \
-            --provenance=false --sbom=false \
-            --tag ghcr.io/artemiy111/timed-petri-nets:latest \
-            --push .
-
-      - name: Build image
-        if: github.event_name != 'push' || github.ref != 'refs/heads/main'
-        run: |
-          docker buildx build \
-            --platform linux/amd64,linux/arm64 \
-            --target prebuilt \
-            --build-arg SENTRY_RELEASE=${{ github.sha }} \
-            --provenance=false --sbom=false .
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          target: prebuilt
+          platforms: linux/amd64,linux/arm64
+          push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+          provenance: mode=max
+          sbom: true
+          tags: ghcr.io/artemiy111/timed-petri-nets:latest
+          build-args: |
+            SENTRY_RELEASE=${{ github.sha }}
