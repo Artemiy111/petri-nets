@@ -62,14 +62,6 @@ jobs:
           echo "Server did not respond"
           exit 1
 
-      - name: Upload build artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: app-output
-          path: .output/
-          include-hidden-files: true
-          retention-days: 1
-
   e2e:
     name: E2E tests
     runs-on: ubuntu-latest
@@ -104,7 +96,6 @@ jobs:
 
   docker:
     name: Docker (${{ matrix.platform }})
-    needs: build
     strategy:
       fail-fast: false
       matrix:
@@ -122,10 +113,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v4
+      - uses: oven-sh/setup-bun@v2
         with:
-          name: app-output
-          path: .output
+          bun-version-file: package.json
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build app
+        run: bun run build
 
       - name: Log in to GHCR
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
