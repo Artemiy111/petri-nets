@@ -75,6 +75,9 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      - name: Build
+        run: bun run build
+
       - name: Select browser
         run: |
           if [ -x /opt/google/chrome/google-chrome ] || command -v google-chrome >/dev/null 2>&1; then
@@ -84,6 +87,8 @@ jobs:
           fi
 
       - name: E2E tests
+        env:
+          E2E_BUILD: '1'
         run: bun run e2e
 
       - name: Upload Playwright report
@@ -95,18 +100,8 @@ jobs:
           retention-days: 7
 
   docker:
-    name: Docker (${{ matrix.platform }})
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - platform: linux/amd64
-            runner: ubuntu-latest
-            scope: amd64
-          - platform: linux/arm64
-            runner: ubuntu-24.04-arm
-            scope: arm64
-    runs-on: ${{ matrix.runner }}
+    name: Docker
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
@@ -123,6 +118,8 @@ jobs:
       - name: Build app
         run: bun run build
 
+      - uses: docker/setup-buildx-action@v4
+
       - name: Log in to GHCR
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: docker/login-action@v4
@@ -131,70 +128,13 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build image
-        if: github.event_name != 'push' || github.ref != 'refs/heads/main'
+      - name: Build and push image
         uses: docker/build-push-action@v7
         with:
           context: .
           target: prebuilt
-          platforms: ${{ matrix.platform }}
-          push: false
+          platforms: linux/amd64,linux/arm64
+          push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+          tags: ghcr.io/artemiy111/timed-petri-nets:latest
           build-args: |
             SENTRY_RELEASE=${{ github.sha }}
-
-      - name: Build and push platform image
-        id: build
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          target: prebuilt
-          platforms: ${{ matrix.platform }}
-          push: true
-          tags: ghcr.io/artemiy111/timed-petri-nets:latest-${{ matrix.scope }}
-          build-args: |
-            SENTRY_RELEASE=${{ github.sha }}
-
-      - name: Export digest
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
-          mkdir -p /tmp/digests
-          echo "${{ steps.build.outputs.digest }}" > "/tmp/digests/${{ matrix.scope }}"
-
-      - uses: actions/upload-artifact@v7
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        with:
-          name: digest-${{ matrix.scope }}
-          path: /tmp/digests/${{ matrix.scope }}
-          retention-days: 1
-
-  docker-publish:
-    name: Publish multi-arch image
-    needs: docker
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          path: digests
-          pattern: digest-*
-          merge-multiple: true
-
-      - name: Log in to GHCR
-        uses: docker/login-action@v4
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Create multi-platform manifest
-        run: |
-          set -euo pipefail
-          images=$(awk '{print "ghcr.io/artemiy111/timed-petri-nets@" $1}' digests/*)
-          echo "$images"
-          docker buildx imagetools create \
-            -t ghcr.io/artemiy111/timed-petri-nets:latest \
-            $images

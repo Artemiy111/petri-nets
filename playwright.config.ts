@@ -22,7 +22,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `bun --bun vite dev --host 127.0.0.1 --port ${PORT}`,
+    command: process.env.E2E_BUILD
+      ? `PORT=${PORT} HOST=127.0.0.1 bun .output/server/index.mjs`
+      : `bun --bun vite dev --host 127.0.0.1 --port ${PORT}`,
     url: BASE_URL,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
