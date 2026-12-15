@@ -3,12 +3,11 @@
 # dependencies
 /node_modules
 
-# next.js
-/.next/
+# build output
+/.output/
+/dist/
 /out/
-
-# production
-/build
+/build/
 
 # debug
 npm-debug.log*
@@ -22,6 +21,11 @@ yarn-error.log*
 # vercel
 .vercel
 
+# playwright
+/playwright-report/
+/test-results/
+/blob-report/
+/playwright/.cache/
+
 # typescript
 *.tsbuildinfo
-next-env.d.ts

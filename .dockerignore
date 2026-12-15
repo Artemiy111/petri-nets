@@ -5,6 +5,8 @@ node_modules
 
 # build output
 .next
+.output
+dist
 out
 build
 

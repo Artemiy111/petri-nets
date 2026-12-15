@@ -10,7 +10,7 @@ services:
     restart: unless-stopped
     init: true
     ports:
-      - "${APP_PORT:-3000}:3000"
+      - '${APP_PORT:-3000}:3000'
     environment:
       NODE_ENV: production
       PORT: 3000
@@ -20,6 +20,7 @@ services:
       SENTRY_RELEASE: ${SENTRY_RELEASE:-}
       SENTRY_TRACES_SAMPLE_RATE: ${SENTRY_TRACES_SAMPLE_RATE:-0}
       OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://otel-lgtm:4318}
+      OTEL_EXPORTER_OTLP_LOGS_ENDPOINT: ${OTEL_EXPORTER_OTLP_LOGS_ENDPOINT:-}
       OTEL_SERVICE_NAME: ${OTEL_SERVICE_NAME:-petri-nets}
       OTEL_ENVIRONMENT: ${OTEL_ENVIRONMENT:-local}
       OTEL_SERVICE_VERSION: ${OTEL_SERVICE_VERSION:-local}
@@ -28,7 +29,7 @@ services:
     depends_on:
       - otel-lgtm
     healthcheck:
-      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:3000/"]
+      test: ['CMD', 'wget', '--spider', '-q', 'http://127.0.0.1:3000/']
       interval: 30s
       timeout: 5s
       retries: 3
@@ -39,6 +40,6 @@ services:
     container_name: petri-nets-otel
     restart: unless-stopped
     ports:
-      - "${OTEL_UI_PORT:-3001}:3000"
-      - "4317:4317"
-      - "4318:4318"
+      - '${OTEL_UI_PORT:-3001}:3000'
+      - '4317:4317'
+      - '4318:4318'

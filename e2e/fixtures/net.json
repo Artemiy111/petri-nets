@@ -1,0 +1,47 @@
+{
+  "nodes": [
+    {
+      "id": "p1",
+      "type": "position",
+      "position": { "x": 120, "y": 120 },
+      "data": { "tokens": 1, "label": "Source", "labelPosition": "top", "number": 0 }
+    },
+    {
+      "id": "t1",
+      "type": "transition",
+      "position": { "x": 320, "y": 120 },
+      "data": {
+        "firing": false,
+        "canFire": false,
+        "waiting": false,
+        "delay": 0,
+        "label": "Fire",
+        "labelPosition": "top",
+        "number": 0,
+        "tokensRemoved": false
+      }
+    },
+    {
+      "id": "p2",
+      "type": "position",
+      "position": { "x": 520, "y": 120 },
+      "data": { "tokens": 0, "label": "Sink", "labelPosition": "top", "number": 1 }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "p1",
+      "target": "t1",
+      "type": "petri",
+      "data": { "weight": 1, "label": "", "labelPosition": "top" }
+    },
+    {
+      "id": "e2",
+      "source": "t1",
+      "target": "p2",
+      "type": "petri",
+      "data": { "weight": 1, "label": "", "labelPosition": "top" }
+    }
+  ]
+}
