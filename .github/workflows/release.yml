@@ -22,9 +22,12 @@ permissions:
   packages: write
 
 jobs:
-  release:
-    name: Release
+  prepare:
+    name: Prepare release
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      sha: ${{ steps.version.outputs.sha }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -84,11 +87,26 @@ jobs:
           fi
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-      - name: Set up Docker
-        uses: docker/setup-qemu-action@v4
+  image:
+    name: Image (${{ matrix.platform }})
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux/amd64
+            runner: ubuntu-latest
+            scope: amd64
+          - platform: linux/arm64
+            runner: ubuntu-24.04-arm
+            scope: arm64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.prepare.outputs.sha }}
 
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
+      - uses: docker/setup-buildx-action@v4
 
       - name: Log in to GHCR
         uses: docker/login-action@v4
@@ -97,25 +115,68 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and push image
+      - name: Build and push image by digest
+        id: build
         uses: docker/build-push-action@v7
         with:
           context: .
-          push: true
-          platforms: linux/amd64,linux/arm64
+          platforms: ${{ matrix.platform }}
           build-args: |
-            SENTRY_RELEASE=${{ steps.version.outputs.sha }}
-          tags: |
-            ghcr.io/artemiy111/timed-petri-nets:${{ steps.version.outputs.version }}
-            ghcr.io/artemiy111/timed-petri-nets:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+            SENTRY_RELEASE=${{ needs.prepare.outputs.sha }}
+          outputs: type=image,name=ghcr.io/artemiy111/timed-petri-nets,push-by-digest=true,name-canonical=true,push=true
+          cache-from: type=gha,scope=release-${{ matrix.scope }}
+          cache-to: type=gha,mode=max,scope=release-${{ matrix.scope }}
+
+      - name: Export digest
+        run: |
+          mkdir -p /tmp/digests
+          echo "${{ steps.build.outputs.digest }}" > "/tmp/digests/${{ matrix.scope }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: digest-${{ matrix.scope }}
+          path: /tmp/digests/${{ matrix.scope }}
+          retention-days: 1
+
+  publish:
+    name: Publish release
+    needs: [prepare, image]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: digests
+          pattern: digest-*
+          merge-multiple: true
+
+      - uses: docker/setup-buildx-action@v4
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create multi-platform manifest
+        run: |
+          set -euo pipefail
+          version="${{ needs.prepare.outputs.version }}"
+          images=$(awk '{print "ghcr.io/artemiy111/timed-petri-nets@" $1}' digests/*)
+          echo "$images"
+          docker buildx imagetools create \
+            -t "ghcr.io/artemiy111/timed-petri-nets:$version" \
+            -t ghcr.io/artemiy111/timed-petri-nets:latest \
+            $images
 
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "v${{ steps.version.outputs.version }}" \
-            --title "v${{ steps.version.outputs.version }}" \
-            --target "${{ steps.version.outputs.sha }}" \
+          gh release create "v${{ needs.prepare.outputs.version }}" \
+            --title "v${{ needs.prepare.outputs.version }}" \
+            --target "${{ needs.prepare.outputs.sha }}" \
             --generate-notes
