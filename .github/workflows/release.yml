@@ -106,7 +106,6 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           provenance: mode=max
-          sbom: true
           tags: |
             ghcr.io/artemiy111/timed-petri-nets:${{ needs.prepare.outputs.version }}
             ghcr.io/artemiy111/timed-petri-nets:latest
