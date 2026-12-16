@@ -1,4 +1,4 @@
-FROM oven/bun:1.4.5-alpine AS base
+FROM mirror.gcr.io/oven/bun:1.4.5-alpine AS base
 
 # Install dependencies
 FROM base AS deps
@@ -16,7 +16,7 @@ RUN bun run build
 
 # Shared runtime configuration.
 # AOT compilation is experimental and lives only in Bun canary for now.
-FROM oven/bun:canary-alpine AS runtime-base
+FROM mirror.gcr.io/oven/bun:canary-alpine AS runtime-base
 WORKDIR /app
 
 ENV NODE_ENV=production \
