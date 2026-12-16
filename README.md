@@ -55,7 +55,7 @@ Every push to `main` publishes the image to GHCR:
 
 ```sh
 docker pull ghcr.io/artemiy111/timed-petri-nets:latest
-docker run --rm -p 3000:3000 ghcr.io/artemiy111/timed-petri-nets:latest
+docker run --rm --memory=52m -p 3000:3000 ghcr.io/artemiy111/timed-petri-nets:latest
 ```
 
 The image can be pulled anonymously. If pulls start requiring authentication, set

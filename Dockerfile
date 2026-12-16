@@ -29,7 +29,7 @@ ENV SENTRY_RELEASE=${SENTRY_RELEASE}
 
 USER bun
 EXPOSE 3000
-CMD ["bun", ".output/server/index.mjs"]
+CMD ["bun", "--smol", ".output/server/index.mjs"]
 
 # Runtime image from a prebuilt `.output` (used by CI with target=prebuilt)
 FROM runtime-base AS prebuilt
