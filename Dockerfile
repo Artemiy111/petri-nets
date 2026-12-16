@@ -33,13 +33,11 @@ ENV SENTRY_RELEASE=${SENTRY_RELEASE}
 EXPOSE 3000
 CMD ["bun", "--smol", ".output/server/index.mjs"]
 
-# Runtime image from a prebuilt `.output` (used by CI with target=prebuilt)
+# Runtime image from a prebuilt `.output` (used by CI with target=prebuilt).
+# Multi-platform CI has no QEMU, so this target runs the server with Bun.
 FROM runtime-base AS prebuilt
 COPY --chown=bun:bun .output ./.output
-RUN sed -i 's|globalThis.__nitro_main__ = import.meta.url;|globalThis.__nitro_main__ = new URL("./.output/server/index.mjs", "file://" + process.cwd() + "/").href;|' .output/server/index.mjs \
-    && bun build --compile --aot .output/server/index.mjs --outfile ./server-aot
 USER bun
-CMD ["/app/server-aot"]
 
 # Production image built from source (default target)
 FROM runtime-base AS runner
