@@ -9,8 +9,8 @@ services:
     container_name: petri-nets
     restart: unless-stopped
     init: true
-    # Bun sizes its GC heap from the cgroup limit; 52 MB keeps the heap small.
-    mem_limit: 52m
+    # Bun sizes its GC heap from the cgroup limit; 44 MB keeps the heap small.
+    mem_limit: 44m
     ports:
       - '${APP_PORT:-3000}:3000'
     environment:
