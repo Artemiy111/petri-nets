@@ -138,3 +138,4 @@ jobs:
           tags: ghcr.io/artemiy111/timed-petri-nets:latest
           build-args: |
             SENTRY_RELEASE=${{ github.sha }}
+            BUN_REGISTRY=docker.m.daocloud.io/oven/bun

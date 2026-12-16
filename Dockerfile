@@ -1,4 +1,7 @@
-FROM mirror.gcr.io/oven/bun:1.4.5-alpine AS base
+# Registry prefix can be overridden with --build-arg when Docker Hub is unreachable.
+ARG BUN_REGISTRY=oven/bun
+
+FROM ${BUN_REGISTRY}:1.4.5-alpine AS base
 
 # Install dependencies
 FROM base AS deps
@@ -16,7 +19,7 @@ RUN bun run build
 
 # Shared runtime configuration.
 # AOT compilation is experimental and lives only in Bun canary for now.
-FROM mirror.gcr.io/oven/bun:canary-alpine AS runtime-base
+FROM ${BUN_REGISTRY}:canary-alpine AS runtime-base
 WORKDIR /app
 
 ENV NODE_ENV=production \
